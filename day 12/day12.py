@@ -1,9 +1,10 @@
 import ollama
 import chromadb
 from sentence_transformers import SentenceTransformer
+from rank_bm25 import BM25Okapi
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
-from rank_bm25 import BM25Okapi
+
 
 
 print("loading model-----")
@@ -19,7 +20,7 @@ loader = PyPDFLoader("day 12/history_of_the_internet_5_pages.pdf")
 
 document = loader.load()
 
-print("pdf loaded")
+print("pdf loaded-----")
 
 splitter = RecursiveCharacterTextSplitter(chunk_size = 500, chunk_overlap = 25)
 
@@ -27,12 +28,12 @@ chunks = splitter.split_documents(document)
 
 chunk_texts = [chunk.page_content for chunk in chunks]
 
-embadding = model.encode(chunk_texts)
+embadding = model.encode(chunk_texts).tolist()
 
-collection  = client.create_collection(name = "internet_history")
+collection = client.create_collection(name = "internet_history")
 
 collection.add(
-    ids = [f"id{i}" for i in range(len(chunks))],
+    ids = [f"id{i}" for i in range (len(chunks))],
 
     documents=chunk_texts,
 
@@ -40,15 +41,16 @@ collection.add(
 )
 
 
+tokenised_chunk = [chunk.page_content.lower().split() for chunk in chunks]
 
-tokenized_chunks = [chunk.page_content.lower().split() for chunk in chunks]
-
-bm25 = BM25Okapi(tokenized_chunks)
-
-print("data stored")
+bm25 = BM25Okapi(tokenised_chunk)
 
 
-def hybrid_search(query, n_results=2):
+
+print("data stored and bm25 got stored---------")
+
+
+def hybrid_search(query, n_results):
 
     query_embed = model.encode([query]).tolist()
 
@@ -57,14 +59,17 @@ def hybrid_search(query, n_results=2):
     vector_docs = vector_results['documents'][0]
 
 
-
     tokenized_query = query.lower().split()
+
 
     bm25_docs = bm25.get_top_n(tokenized_query, chunk_texts, n=n_results)
 
-    combined = list(set(vector_docs + bm25_docs))
+    combined = list(set(bm25_docs + vector_docs))
+
 
     return combined
+
+
 
 
 
@@ -80,21 +85,21 @@ for i, res in enumerate(results):
 
 
 
-    # ... (Your existing code for setup and hybrid_search function) ...
+    
 
-# 1. The RAG Loop
+
 while True:
     query = input("Ask a question about the internet (or 'quit'): ")
     if query.lower() == 'quit':
         break
 
-    # 2. Use your hybrid_search function to get chunks
+    
     combined_chunks = hybrid_search(query, n_results=2)
     
-    # 3. Join the chunks into a single context string
+    
     context = "\n".join(combined_chunks)
     
-    # 4. Build the prompt
+    
     print("Thinking...")
     prompt = f"""You are a helpful assistant. Use ONLY the context below to answer the question. 
     If the answer is not in the context, say "I don't know based on the document."
@@ -105,7 +110,7 @@ while True:
     Question: {query}
     """
     
-    # 5. Send to Ollama
+
     response = ollama.chat(model='qwen2.5:0.5b', messages=[
         {'role': 'user', 'content': prompt}
     ])
