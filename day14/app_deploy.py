@@ -16,10 +16,9 @@ if st.button("Ask AI") and query:
         url = "https://api.groq.com/openai/v1/chat/completions"
         headers = {"Authorization": f"Bearer {API_KEY}"}
         payload = {
-            "model": "llama3-8b-8192",  # <--- Changed this line
+            "model": "llama-3.3-70b-versatile", # <--- CHANGE TO THIS
             "messages": [{"role": "user", "content": query}]
         }
-        
         try:
             response = requests.post(url, headers=headers, json=payload)
             if response.status_code == 200:
