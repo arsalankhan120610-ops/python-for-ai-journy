@@ -5,9 +5,8 @@ st.set_page_config(page_title="My AI Portfolio", page_icon="🤖")
 st.title("🤖 My AI Portfolio")
 st.write("This is a live cloud deployment of my AI project!")
 
-# IMPORTANT: We are using st.secrets so your key is safe
-# Do NOT paste the actual key here. It goes in Streamlit Cloud settings.
-API_KEY = st.secrets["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"]
+# THIS IS THE ONLY WAY TO LOAD THE KEY (No hardcoding!)
+API_KEY = st.secrets["GROQ_API_KEY"] 
 
 # 1. Automatically fetch the models your key has access to
 if "model_list" not in st.session_state:
