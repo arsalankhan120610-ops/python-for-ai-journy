@@ -2,23 +2,40 @@ import streamlit as st
 import requests
 
 st.set_page_config(page_title="My AI Portfolio", page_icon="🤖")
-st.title("🤖 My AI Portfolio (Deployed)")
+st.title("🤖 My AI Portfolio")
 st.write("This is a live cloud deployment of my AI project!")
 
-# Load the API key from Streamlit secrets
-API_KEY = st.secrets["GROQ_API_KEY"]
+# PASTE YOUR NEW KEY HERE
+API_KEY = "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"
+
+# 1. Fetch the list of working models from Groq
+if "model_list" not in st.session_state:
+    url = "https://api.groq.com/openai/v1/models"
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    response = requests.get(url, headers=headers)
+    
+    if response.status_code == 200:
+        models = response.json()["data"]
+        # Get only the model IDs
+        st.session_state.model_list = [m["id"] for m in models]
+    else:
+        st.error(f"Failed to load models. Check your API key. Error: {response.text}")
+        st.stop()
+
+# 2. Show a dropdown so YOU can pick the model
+selected_model = st.selectbox("Choose an AI Model (Dropdown)", st.session_state.model_list)
 
 query = st.text_input("Ask a question:")
 
 if st.button("Ask AI") and query:
     with st.spinner("Thinking..."):
-        # Call Groq's API
         url = "https://api.groq.com/openai/v1/chat/completions"
         headers = {"Authorization": f"Bearer {API_KEY}"}
         payload = {
-            "model": "llama-3.3-70b-versatile", # <--- CHANGE TO THIS
+            "model": selected_model, # Uses the model you picked!
             "messages": [{"role": "user", "content": query}]
         }
+        
         try:
             response = requests.post(url, headers=headers, json=payload)
             if response.status_code == 200:
