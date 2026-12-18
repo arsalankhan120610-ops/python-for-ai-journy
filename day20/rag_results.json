@@ -1,0 +1,42 @@
+[
+  {
+    "question": "What is a RAG system?",
+    "answer": "I don't know based on the document.",
+    "context": [
+      "developed over many decades through the work of scientists, engineers, universities and governments.\nThe internet is a global network of connected computer networks. These networks communicate using\nshared technical rules, which allow different kinds of computers and devices to exchange data. The World\nWide Web is one popular service that uses the internet; it is made up of websites and web pages that people",
+      "continuous stream, a computer breaks data into smaller units called packets. Each packet can travel across a\nnetwork, and the packets are reassembled at their destination. This approach makes communication more\nflexible and helps networks use their connections efficiently. Important researchers who developed\npacket-switching ideas included Paul Baran in the United States and Donald Davies in the United Kingdom.\nARPANET: a major beginning"
+    ]
+  },
+  {
+    "question": "What happened in 1969?",
+    "answer": "In 1969, a team at UCLA attempted to send the word \"LOGIN\" to a computer at the Stanford Research Institute.",
+    "context": [
+      "Utah.\nARPANET demonstrated that computers in different locations could communicate over a shared network. It\nwas not yet the modern internet, but it provided an important practical foundation for later developments.\nA famous first message\nIn October 1969, a team at UCLA attempted to send the word \u201cLOGIN\u201d to a computer at the Stanford\nResearch Institute. The system received only the first two letters, \u201cLO\u201d, before it crashed. Although the first",
+      "connecting computers, developed through packet switching and shared communication protocols, and\nexpanded dramatically when the World Wide Web made online information easier to access. Today, the\ninternet is a central part of modern society. Understanding its history helps us appreciate the technology and\nuse it safely, thoughtfully and responsibly.\nShort timeline\n1969 \u2013 ARPANET's first four-node connections are established.\n1983 \u2013 ARPANET switches to TCP/IP."
+    ]
+  },
+  {
+    "question": "Who invented the World Wide Web?",
+    "answer": "I don't know based on the document.",
+    "context": [
+      "publish it.\nMobile phones later made the internet portable. Smartphones combined web access, cameras, messaging,\nmaps and many other tools in one device, allowing people to connect from almost anywhere with network\ncoverage.\nImportant distinction: Berners-Lee invented the World Wide Web, not the internet itself. The internet already\nexisted; the web made it much easier to publish, link and browse information on it.",
+      "History of the Internet Page 4 of 5\n3. The World Wide Web and Public Growth\n(1989\u20132000s)\nThe World Wide Web\nIn 1989, British computer scientist Tim Berners-Lee, working at CERN in Switzerland, proposed a system for\nlinking and accessing information across the internet. He developed the key technologies of the World Wide\nWeb: HTML for structuring web pages, HTTP for transferring web resources, and URLs for identifying them.\nThe first website went online in 1991."
+    ]
+  },
+  {
+    "question": "What is the main topic of this document?",
+    "answer": "The main topic of this document is the history of the internet and its impact on modern life.",
+    "context": [
+      "History of the Internet Page 1 of 5\nTHE HISTORY OF\nTHE INTERNET\nFrom early computer networks to a connected world\nIntroduction\nThe internet is one of the most important inventions of modern times. It connects billions of people and\ndevices, allowing information to travel around the world in seconds. We use it to communicate, study, work,\nshop, watch videos, play games and share ideas. However, the internet did not appear all at once. It",
+      "History of the Internet Page 2 of 5\n1. The Early Foundations (1950s\u20131960s)\nThe foundations of the internet were laid during the 1950s and 1960s. During this period, computers were\nusually isolated from one another. Researchers began exploring ways to connect computers so that\ninformation and computing resources could be shared.\nPacket switching\nA major breakthrough was the idea of packet switching. Instead of sending a complete message as one"
+    ]
+  },
+  {
+    "question": "What are the benefits of the internet?",
+    "answer": "The benefits of the internet include:\n1. Communication: Email, messaging, and video calls allow people to communicate quickly across the world.\n2. Education: Students can access digital libraries, lessons, tutorials, and learning communities.\n3. Business: Companies can sell products, provide services, and work with customers internationally.",
+    "context": [
+      "History of the Internet Page 5 of 5\n4. The Modern Internet: Benefits and Challenges\nToday, the internet supports a huge range of activities. Cloud computing allows people and organisations to\nstore data and use software online. Video calls help families, students and colleagues communicate across\ndistances. Digital platforms support education, banking, entertainment, scientific research and public services.",
+      "Artificial intelligence, connected devices and online collaboration tools are also expanding what people can do\nthrough the network.\nMajor benefits\nCommunication: Email, messaging and video calls let people communicate quickly across the world.\nEducation: Students can access digital libraries, lessons, tutorials and learning communities.\nBusiness: Companies can sell products, provide services and work with customers internationally."
+    ]
+  }
+]
